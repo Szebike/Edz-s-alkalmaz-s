@@ -1,0 +1,36 @@
+# Személyi edző
+
+Telepíthető, offline is működő, saját testsúlyos edzésalkalmazás (React, TypeScript, Vite, PWA). Minden adat az eszközön marad.
+
+## Parancsok
+
+- `npm install` – függőségek telepítése
+- `npm run dev` – fejlesztői szerver
+- `npm test` – automatikus tesztek
+- `npm run build` – éles változat a `dist` mappába
+- `npm run preview` – az éles változat kipróbálása
+
+## Telefonra telepítés
+
+A böngészők csak HTTPS-címről engedik a telepítést és az offline működést. A `dist` mappát bármilyen statikus tárhelyre fel lehet tölteni (relatív útvonalakat használ, almappában is működik), majd a címet a telefonon megnyitva:
+
+A `main` ágra feltöltött változatot a `.github/workflows/pages.yml` automatikusan teszteli és közzéteszi GitHub Pages-en.
+
+- Android, Chrome: menü, „Alkalmazás telepítése”
+- iPhone, Safari: Megosztás, „Főképernyőhöz adás”
+
+## Felépítés
+
+- `src/data` – gyakorlattár és a csontváz-animációk pózai
+- `src/lib` – edzéslogika, felület nélkül: `generator` (napi edzés), `schedule` (heti beosztás), `progression` (kezdő terhelés, fejlődés, fájdalom), `session` (edzés lépései), `stats`, `store` (helyi mentés)
+- `src/features` – felmérés, szintfelmérés, edzés közbeni felület
+- `src/pages` – Főoldal, Mai edzés, Naptár, Fejlődés, Profil, Gyakorlattár
+- `tests` – a logika és az animációk tesztjei
+
+## Fő szabályok
+
+- Hiányos felmérésből nem készül edzés.
+- Fejlődés mozgásmintánként: több ismétlés vagy idő, utána plusz sorozat, végül nehezebb változat.
+- 9-es vagy nagyobb nehézségnél, 70% alatti teljesítésnél vagy „túl nehéz” jelzésnél csökken a terhelés.
+- Fájdalomnál a gyakorlat 14, a terület 7 napig kímélve; 30 napon belüli ismétlődésnél 30 napig teljesen.
+- Egymást követő napokon nem kerül elő ugyanaz az izomcsoport intenzíven.
