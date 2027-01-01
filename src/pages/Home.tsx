@@ -42,7 +42,9 @@ export function Home({ s, profile }: { s: AppState; profile: Profile }) {
 
       {!standalone && <section className="card"><h2>Tedd a kezdőképernyőre</h2>
         {install ? <><p className="muted">Telepítve teljes képernyőn és internet nélkül is működik.</p><button className="btn small" onClick={() => void install()}>Telepítés</button></>
-          : <p className="muted">iPhone: Safariban Megosztás, majd „Főképernyőhöz adás”. Android: a Chrome menüjében „Alkalmazás telepítése”.</p>}</section>}
+          : <p className="muted">iPhone: Safariban Megosztás, majd „Főképernyőhöz adás”. Android: a Chrome menüjében „Alkalmazás telepítése”.</p>}
+        <p className="muted small">Androidra külön alkalmazásként is letöltheted. Külön tárolja az adatait, ezért előbb készíts mentést a Profil oldalon.</p>
+        <a className="btn small" href="./Edzo.apk" download>APK letöltése</a></section>}
     </div>
   );
 }

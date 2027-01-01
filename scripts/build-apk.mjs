@@ -17,4 +17,7 @@ run(`${win ? '.\\gradlew.bat' : './gradlew'} assembleRelease`, 'android');
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 mkdirSync('apk', { recursive: true });
 copyFileSync('android/app/build/outputs/apk/release/app-release.apk', `apk/Edzo-${version}.apk`);
+// Ez a példány kerül fel a weboldalra.
+mkdirSync('letoltes', { recursive: true });
+copyFileSync(`apk/Edzo-${version}.apk`, 'letoltes/Edzo.apk');
 console.log(`Kész: ${resolve(`apk/Edzo-${version}.apk`)}`);

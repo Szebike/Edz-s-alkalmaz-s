@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # Az aláírt APK a gépen készül (npm run apk), itt csak az oldal mellé kerül.
+      - run: cp letoltes/Edzo.apk dist/Edzo.apk
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
