@@ -2,3 +2,7 @@ node_modules
 dist
 *.log
 .claude
+# APK és a hozzá tartozó titkos aláírókulcs
+apk
+kulcs
+*.jks

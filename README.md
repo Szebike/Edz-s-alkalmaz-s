@@ -19,6 +19,12 @@ A `main` ágra feltöltött változatot a `.github/workflows/pages.yml` automati
 - Android, Chrome: menü, „Alkalmazás telepítése”
 - iPhone, Safari: Megosztás, „Főképernyőhöz adás”
 
+## Android APK
+
+`npm run apk` – lefordítja a webes részt, majd az aláírt `apk/Edzo-<verzió>.apk` fájlt. JDK 21 és Android SDK kell hozzá.
+
+Az aláírókulcs a `kulcs` mappában van, és szándékosan nem kerül a tárolóba. Őrizd meg egy másolatát: nélküle nem készíthető olyan új változat, amely a telefonon a régire települ. Új verziónál az `android/app/build.gradle` `versionCode` értékét növelni kell, a `versionName` pedig egyezzen a `package.json` verziójával.
+
 ## Felépítés
 
 - `src/data` – gyakorlattár és a csontváz-animációk pózai

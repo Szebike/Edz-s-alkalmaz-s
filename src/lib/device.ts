@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { isNative, keepAwake } from './native';
 import { getState } from './store';
 
 let ctx: AudioContext | null = null;
@@ -48,6 +49,7 @@ export function useCountdown(key: string, seconds: number, running: boolean, onD
 
 export function useWakeLock(on: boolean) {
   useEffect(() => {
+    if (on && isNative) { keepAwake(true); return () => keepAwake(false); }
     if (!on || !('wakeLock' in navigator)) return;
     let lock: WakeLockSentinel | null = null, dead = false;
     const get = () => { if (document.visibilityState === 'visible') navigator.wakeLock.request('screen').then((l) => { if (dead) void l.release(); else lock = l; }).catch(() => {}); };
@@ -67,6 +69,6 @@ if (typeof window !== 'undefined') {
 export function useInstall() {
   const [, bump] = useState(0);
   useEffect(() => { const f = () => bump((n) => n + 1); subs.add(f); return () => { subs.delete(f); }; }, []);
-  const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+  const standalone = isNative || matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
   return { standalone, install: installEvent ? async () => { const e = installEvent!; await e.prompt(); await e.userChoice; installEvent = null; bump((n) => n + 1); } : null };
 }

@@ -25,6 +25,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; text-align: i
 .num { font-variant-numeric: tabular-nums; }
 
 .app { max-width: 520px; margin: 0 auto; min-height: 100dvh; }
+/* Görgetéskor a tartalom ne csússzon az állapotsor órája mögé. */
+.page::before, .flow::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--bg); z-index: 4; }
 .page { padding: calc(22px + env(safe-area-inset-top)) 18px calc(var(--nav) + 30px + env(safe-area-inset-bottom)); display: grid; gap: 16px; align-content: start; }
 .page > header { display: grid; gap: 4px; }
 .stack { display: grid; gap: 12px; } .row { display: flex; align-items: center; gap: 12px; } .between { justify-content: space-between; }

@@ -6,6 +6,7 @@ import { Survey } from './features/Survey';
 import { addDays, today } from './lib/date';
 import { isComplete } from './lib/profile';
 import { applyBreak, initialProgress } from './lib/progression';
+import { setBars } from './lib/native';
 import { didSaveFail, getState, setState, useStore } from './lib/store';
 import { Calendar } from './pages/Calendar';
 import { Home } from './pages/Home';
@@ -35,6 +36,7 @@ export function App() {
       const dark = s.settings.theme === 'dark' || (s.settings.theme === 'system' && mq.matches);
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0f1b22' : '#edf2f3');
+      setBars(dark);
     };
     apply(); mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);
@@ -46,6 +48,8 @@ export function App() {
     const id = setInterval(f, 60_000);
     return () => { document.removeEventListener('visibilitychange', f); clearInterval(id); };
   }, []);
+  // Vissza gombbal is el lehessen hagyni az összegzést.
+  useEffect(() => setSummary(null), [route]);
   useEffect(() => { if (!toast) return; const id = setTimeout(() => setToast(''), 2600); return () => clearTimeout(id); }, [toast]);
 
   const saveTests = (a: Result) => {

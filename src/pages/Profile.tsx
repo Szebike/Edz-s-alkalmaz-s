@@ -6,6 +6,7 @@ import { QUESTIONS } from '../features/Survey';
 import { DAY_LONG, DAY_SHORT, longDate, today } from '../lib/date';
 import { ACT_LABEL, AREA_LABEL, EXP_LABEL, LEVEL_LABEL, SEX_LABEL, TIME_LABEL } from '../lib/labels';
 import { effectiveLevel } from '../lib/profile';
+import { isNative, shareFile } from '../lib/native';
 import { emptyState, parseState, setState } from '../lib/store';
 import type { AppState, Area, Profile as P } from '../types';
 
@@ -34,8 +35,11 @@ export function Profile({ s, profile, toast }: { s: AppState; profile: P; toast:
     setEdit(null); toast('Elmentve');
   };
   const exportData = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(s, null, 1)], { type: 'application/json' }));
-    const a = document.createElement('a'); a.href = url; a.download = `edzo-mentes-${today()}.json`; a.click();
+    const name = `edzo-mentes-${today()}.json`, text = JSON.stringify(s, null, 1);
+    // A megosztó ablak bezárása is hibaként érkezik, azt nem kell jelezni.
+    if (isNative) { shareFile(name, text).catch((e) => { if (!/cancel/i.test(String(e?.message))) toast('A mentés nem sikerült.'); }); return; }
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   };
   const blocks = s.blocks.filter((b) => b.until >= today());
@@ -58,7 +62,7 @@ export function Profile({ s, profile, toast }: { s: AppState; profile: P; toast:
 
       <section className="card"><h2>Adatmentés</h2><p className="muted small">Az adataid csak ezen az eszközön vannak. Telefoncsere előtt készíts mentést.</p>
         <div className="wrap"><button className="btn small" onClick={exportData}>Mentés fájlba</button><button className="btn small" onClick={() => file.current?.click()}>Visszatöltés</button><button className="btn small danger" onClick={() => setConfirm('reset')}>Minden adat törlése</button></div>
-        <input ref={file} type="file" accept="application/json,.json" hidden aria-label="Mentésfájl" onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; const text = await f.text(); try { parseState(text); setConfirm({ text }); } catch { toast('Ez a fájl nem érvényes mentés.'); } }} /></section>
+        <input ref={file} type="file" accept={isNative ? undefined : 'application/json,.json'} hidden aria-label="Mentésfájl" onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; const text = await f.text(); try { parseState(text); setConfirm({ text }); } catch { toast('Ez a fájl nem érvényes mentés.'); } }} /></section>
       <p className="muted small">Az alkalmazás nem helyettesíti az orvosi vagy gyógytornászi tanácsot.</p>
 
       {edit && q && <Sheet title={q.title} onClose={() => setEdit(null)}><p className="muted">{q.hint}</p>{q.body(edit.draft, (p) => setEdit({ id: edit.id, draft: { ...edit.draft, ...p } }))}<button className="btn primary block" disabled={!q.ok(edit.draft)} onClick={save}>Mentés</button></Sheet>}
